@@ -2,20 +2,51 @@
 import os
 import html
 
-# Read word from GitHub Actions
+# Define alphabet patterns
+patterns = {
+    'A': ["  *  ", " * * ", "*****", "*   *", "*   *"],
+    'B': ["**** ", "*   *", "**** ", "*   *", "**** "],
+    'C': [" ****", "*    ", "*    ", "*    ", " ****"],
+    'D': ["**** ", "*   *", "*   *", "*   *", "**** "],
+    'E': ["*****", "*    ", "**** ", "*    ", "*****"],
+    'F': ["*****", "*    ", "**** ", "*    ", "*    "],
+    'G': [" ****", "*    ", "* ***", "*   *", " ****"],
+    'H': ["*   *", "*   *", "*****", "*   *", "*   *"],
+    'I': ["*****", "  *  ", "  *  ", "  *  ", "*****"],
+    'J': ["*****", "   * ", "   * ", "*  * ", " **  "],
+    'K': ["*   *", "*  * ", "***  ", "*  * ", "*   *"],
+    'L': ["*    ", "*    ", "*    ", "*    ", "*****"],
+    'M': ["*   *", "** **", "* * *", "*   *", "*   *"],
+    'N': ["*   *", "**  *", "* * *", "*  **", "*   *"],
+    'O': [" *** ", "*   *", "*   *", "*   *", " *** "],
+    'P': ["**** ", "*   *", "**** ", "*    ", "*    "],
+    'Q': [" *** ", "*   *", "*   *", " *** ", "    *"],
+    'R': ["**** ", "*   *", "**** ", "*  * ", "*   *"],
+    'S': [" ****", "*    ", " *** ", "    *", "**** "],
+    'T': ["*****", "  *  ", "  *  ", "  *  ", "  *  "],
+    'U': ["*   *", "*   *", "*   *", "*   *", " *** "],
+    'V': ["*   *", "*   *", "*   *", " * * ", "  *  "],
+    'W': ["*   *", "*   *", "* * *", "** **", "*   *"],
+    'X': ["*   *", " * * ", "  *  ", " * * ", "*   *"],
+    'Y': ["*   *", " * * ", "  *  ", "  *  ", "  *  "],
+    'Z': ["*****", "   * ", "  *  ", " *   ", "*****"],
+    ' ': ["     ", "     ", "     ", "     ", "     "]
+}
+
+# Read input from GitHub Actions
 word = os.environ.get("WORD", "").strip().upper()
 
 # Validate input
 if not word:
     raise ValueError("Please provide a word.")
 
-if len(word) > 50:
-    raise ValueError("Maximum allowed length is 50 characters.")
+if len(word) > 20:
+    raise ValueError("Maximum allowed length is 20 characters.")
 
 if not all(char in patterns for char in word):
-    raise ValueError("Only supported English letters and spaces are allowed.")
+    raise ValueError("Only English alphabets and spaces are allowed.")
 
-# Generate star pattern
+# Generate pattern
 star_rows = []
 
 for row in range(5):
@@ -24,11 +55,10 @@ for row in range(5):
 
 pattern_output = "\n".join(star_rows)
 
-# Escape user input before inserting into HTML
 safe_word = html.escape(word)
 safe_pattern = html.escape(pattern_output)
 
-# Create HTML page
+# Continue with your existing HTML generation code here.
 page = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
