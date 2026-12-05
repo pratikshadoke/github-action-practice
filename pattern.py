@@ -31,7 +31,7 @@ patterns = {
     ' ': ["     ", "     ", "     ", "     ", "     "]
 }
 
-# Get input from user
+# Get input from user 
 word = input("Enter a word: ").upper()
 
 # Validate input
