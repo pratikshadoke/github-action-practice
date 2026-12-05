@@ -9,8 +9,8 @@ word = os.environ.get("WORD", "").strip().upper()
 if not word:
     raise ValueError("Please provide a word.")
 
-if len(word) > 20:
-    raise ValueError("Maximum allowed length is 20 characters.")
+if len(word) > 50:
+    raise ValueError("Maximum allowed length is 50 characters.")
 
 if not all(char in patterns for char in word):
     raise ValueError("Only supported English letters and spaces are allowed.")
