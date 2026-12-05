@@ -1,0 +1,29 @@
+
+name: Star Pattern Generator
+
+on:
+  workflow_dispatch:
+    inputs:
+      word:
+        description: 'Enter a word'
+        required: true
+        type: string
+        default: 'HELLO'
+
+jobs:
+  generate-pattern:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate Star Pattern
+        run: python pattern.py
+        env:
+          WORD: ${{ inputs.word }}
