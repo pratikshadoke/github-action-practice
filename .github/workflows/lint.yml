@@ -9,6 +9,6 @@ jobs:
         runs-on: ubuntu-latest
         steps:
           - name: Checkout code
-            uses: actions/checkout@7
+            uses: actions/checkout@v7
           - name: Install Linter
             run: pip install ruff
