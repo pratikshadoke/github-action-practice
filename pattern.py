@@ -1,6 +1,6 @@
 
 # Define 5x5 star patterns for each alphabet
-
+import os
 patterns = {
     'A': ["  *  ", " * * ", "*****", "*   *", "*   *"],
     'B': ["**** ", "*   *", "**** ", "*   *", "**** "],
@@ -32,7 +32,9 @@ patterns = {
 }
 
 # Get input from user 
-word = input("Enter a word: ").upper()
+
+
+word = os.environ.get("WORD", "").upper()
 
 # Validate input
 if not all(char in patterns for char in word):
